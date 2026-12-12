@@ -26,15 +26,29 @@ test("local workspace → script → measurements and diagnosis", async ({
     await page.getByText("Create project").click();
     const script = await page.locator("code").innerText();
     const project = new URL(page.url()).searchParams.get("project")!;
+    await page.getByText("Project settings", { exact: true }).click();
+    await page
+      .getByLabel("Funnel paths", { exact: false })
+      .fill("/shop, /order/:id");
+    await page.getByLabel(/Allow consented/).check();
+    await page.getByText("Save settings").click();
+    await expect(page.getByText("Changes saved.")).toBeVisible();
     const site = await context.newPage();
     server.on("request", (_, res) => {
       res.setHeader("Content-Type", "text/html");
-      res.end(script + script);
+      res.end(
+        "<button>Continue</button><button data-private>Private</button>" +
+          script.replace(" defer", ' defer data-behavior="consented"') +
+          script,
+      );
     });
     await new Promise<void>((resolve) =>
       server.listen(4212, "localhost", resolve),
     );
     await site.goto(origin + "/shop?key=secret");
+    await site.getByText("Private").click();
+    await site.getByText("Continue").click();
+    await site.getByText("Continue").click();
     await site.evaluate(() => {
       history.pushState(null, "", "/order/123");
       setTimeout(() => {
@@ -45,7 +59,7 @@ test("local workspace → script → measurements and diagnosis", async ({
       .poll(async () =>
         Number(
           (
-            await db`select count(*) from omni.events where project_id=${project}`
+            await db`select count(*) from omni.events where project_id=${project} and kind in ('view','load','error')`
           )[0].count,
         ),
       )
@@ -70,13 +84,44 @@ test("local workspace → script → measurements and diagnosis", async ({
       await tx`set local role omni_reader`;
       await tx`select set_config('omni.uid',${randomUUID()},true)`;
       expect(
-        await tx`select * from omni.events where project_id=${project}`,
+        await tx`select * from omni.events where project_id=${project} and kind in ('view','load','error')`,
       ).toHaveLength(0);
     });
+    await expect
+      .poll(async () =>
+        Number(
+          (
+            await db`select count(*) from omni.events where project_id=${project} and kind='click' and jsonb_array_length(boxes)=1`
+          )[0].count,
+        ),
+      )
+      .toBe(2);
+    await expect
+      .poll(async () =>
+        Number(
+          (
+            await db`select count(*) from omni.events where project_id=${project} and kind='LCP'`
+          )[0].count,
+        ),
+      )
+      .toBeGreaterThan(0);
     await site.close();
     await page.reload();
     await expect(page.getByText("JavaScript errors detected")).toBeVisible();
     await expect(page.getByText(/2 views · 1 error/)).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Interaction replay" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect(page.getByRole("button", { name: "Restart" })).toBeVisible();
+    await expect(
+      page.getByText("1 session · 100%", { exact: false }),
+    ).toHaveCount(2);
+    await expect(page.getByText(/1 active · Health/)).toBeVisible();
+    await page.getByText("Project settings", { exact: true }).click();
+    await page.getByRole("button", { name: "Archive", exact: true }).click();
+    await expect(page.getByText("Archived projects")).toBeVisible();
+    await expect.poll(async () => (await post(origin)).status()).toBe(403);
     await page.getByText("Sign out").click();
     await expect(page.getByLabel("Password")).toBeVisible();
   } finally {

@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Copy, Plus, X } from "lucide-react";
 import { add } from "./actions";
-export function Controls() {
+export function Controls({ workspace }: { workspace?: string }) {
   const router = useRouter();
   useEffect(() => {
     const id = setInterval(() => {
@@ -13,44 +13,51 @@ export function Controls() {
   }, [router]);
   return (
     <>
-      <button onClick={() => document.querySelector("dialog")!.showModal()}>
-        <Plus size={17} /> Add project
-      </button>
-      <dialog>
-        <form action={add}>
-          <div className="row">
-            <h2>Add project</h2>
-            <button
-              className="plain"
-              type="button"
-              aria-label="Close"
-              onClick={(e) => e.currentTarget.closest("dialog")?.close()}
-            >
-              <X />
-            </button>
-          </div>
-          <label>
-            Project name
-            <input
-              required
-              name="name"
-              maxLength={60}
-              placeholder="My website"
-            />
-          </label>
-          <label>
-            Website origin
-            <input
-              name="origin"
-              type="url"
-              required
-              placeholder="https://example.com"
-            />
-          </label>
-          <p>Use the exact protocol, hostname and port, without a page path.</p>
-          <button>Create project</button>
-        </form>
-      </dialog>
+      {workspace && (
+        <>
+          <button onClick={() => document.querySelector("dialog")!.showModal()}>
+            <Plus size={17} /> Add project
+          </button>
+          <dialog>
+            <form action={add}>
+              <input type="hidden" name="workspace" value={workspace} />
+              <div className="row">
+                <h2>Add project</h2>
+                <button
+                  className="plain"
+                  type="button"
+                  aria-label="Close"
+                  onClick={(e) => e.currentTarget.closest("dialog")?.close()}
+                >
+                  <X />
+                </button>
+              </div>
+              <label>
+                Project name
+                <input
+                  required
+                  name="name"
+                  maxLength={60}
+                  placeholder="My website"
+                />
+              </label>
+              <label>
+                Website origin
+                <input
+                  name="origin"
+                  type="url"
+                  required
+                  placeholder="https://example.com"
+                />
+              </label>
+              <p>
+                Use the exact protocol, hostname and port, without a page path.
+              </p>
+              <button>Create project</button>
+            </form>
+          </dialog>
+        </>
+      )}
     </>
   );
 }

@@ -1,5 +1,7 @@
-# Progress
+# 0.2.0 status
 
-Working locally in 0.1.0 — personal workspace, project creation and selection, installation snippet, browser ingestion, rolling daily summary and three diagnostic rules.
+The application supports local registration, password changes, owner/admin/analyst/viewer permissions, sharing with existing users, project creation, renaming, archive, restoration and confirmed deletion. Supabase Auth with email, OAuth and recovery requires external setup. The environment password remains the local operator login.
 
-In progress — foundation and core tracking. Supabase email integration is unverified. Current dashboard uses polling. Monitoring, session analytics, verified ownership, teams and other planned modules remain pending. See IMPLEMENTATION_PLAN.md for sequencing.
+The project report includes active browser estimates, sessions, source, devices, approximate geography when configured, field performance, health coverage, recommendations, ordered path funnels and optional click and scroll analysis. Replay reconstructs masked geometry at interaction times. The worker checks verified HTTPS homepages for availability and HTML SEO issues.
+
+Still outside this release are invitation emails, local email verification and forgotten-password delivery, arbitrary endpoint monitoring, multi-page crawling, incident notifications, full DOM recording and longer historical reports. Production hardening and provider validation are still required.
