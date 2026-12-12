@@ -1,0 +1,238 @@
+@import "tailwindcss";
+body {
+  background: #f6f8fc;
+  color: #15223c;
+  font:
+    15px/1.55 Arial,
+    sans-serif;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #e1e6ee;
+  padding: 15px 0;
+}
+header > div,
+main {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+main {
+  padding: 45px 0;
+}
+.row,
+.brand,
+button,
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: -0.9px;
+  font-weight: 750;
+}
+svg,
+.tag,
+small,
+.plain {
+  color: #5052da;
+}
+.brand svg {
+  background: #5052da;
+  color: white;
+  border-radius: 10px;
+  padding: 5px;
+  width: 34px;
+  height: 34px;
+}
+button {
+  background: #504adf;
+  color: white;
+  cursor: pointer;
+  padding: 11px 16px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  justify-content: center;
+}
+button:hover {
+  filter: brightness(0.88);
+}
+button svg {
+  color: inherit;
+}
+.plain {
+  background: transparent;
+  padding: 7px;
+}
+h1 {
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.22;
+  margin: 9px 0;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+.tag {
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  font-size: 11px;
+}
+p,
+.stats {
+  color: #5b6b85;
+  font-size: 14px;
+}
+section,
+dialog {
+  background: white;
+  border: 1px solid #dfe5ef;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 3px 7px #111d4104;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+section > p {
+  margin-top: 12px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+strong {
+  display: block;
+  font-size: 32px;
+  color: #15223c;
+  margin-top: 12px;
+  line-height: 1.2;
+}
+.project {
+  display: block;
+  border-top: 1px solid #e8ecf2;
+  margin-top: 18px;
+  padding-top: 18px;
+}
+.project b {
+  display: block;
+  margin: 4px 0;
+}
+.project:hover b {
+  color: #504adf;
+}
+.project small {
+  display: block;
+  margin: 6px 0;
+}
+.empty {
+  text-align: center;
+  padding: 42px 0;
+}
+.empty svg {
+  margin: auto auto 12px;
+}
+dialog {
+  margin: auto;
+  width: min(420px, 94%);
+  padding: 30px;
+}
+dialog::backdrop {
+  background: #10173266;
+}
+label,
+input {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+}
+label {
+  margin: 20px 0 8px;
+  font-weight: 600;
+}
+input {
+  border: 1px solid #cbd3e3;
+  border-radius: 8px;
+  margin-top: 6px;
+  padding: 11px;
+  font-weight: 400;
+}
+form > button:not(.plain) {
+  width: 100%;
+  margin-top: 22px;
+}
+aside,
+code {
+  display: block;
+  background: #eef1ff;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+aside {
+  background: #fff1d3;
+  margin-bottom: 14px;
+}
+.login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+.login section {
+  width: min(880px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 20px 80px #19284f10;
+}
+.login form,
+.login section > div {
+  padding: clamp(24px, 4vw, 46px);
+  align-content: center;
+}
+.login section > div {
+  background: #222464;
+  color: white;
+}
+.login h1 {
+  margin-top: 52px;
+}
+.login div p,
+.login div > svg {
+  color: #c6ceff;
+}
+.login form h2 {
+  font-size: 26px;
+}
+@media (max-width: 720px) {
+  .stats,
+  .login section {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .login section {
+    display: block;
+  }
+  .login section > div > svg,
+  .login h1,
+  .login div p {
+    display: none;
+  }
+  section {
+    padding: 16px;
+  }
+  main {
+    padding: 24px 0;
+  }
+}

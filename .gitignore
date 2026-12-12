@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*
+!.env.example
+*.tsbuildinfo
+public/tracker.js
+test-results
+playwright-report
+next-env.d.ts
